@@ -1,0 +1,60 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>相簿</title>
+    <link href="~/lib/Iportfolio/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .img {
+            width: auto;
+            margin-left: 50px;
+            margin-right: 50px;
+            display: flex;
+            flex-direction: row;
+        }
+
+            .img div {
+                width: 300px;
+                height: 300px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin-left: 15px;
+                margin-right: 15px;
+            }
+
+                .img div img {
+                    max-width: 100%;
+                    max-height: 100%;
+                    height: auto;
+                    width: auto;
+                    display: block;
+                }
+
+            .img img:hover {
+                -webkit-transform: scale(1.2);
+                overflow: visible;
+            }
+    </style>
+</head>
+<body>
+    <h1>2/14 嘉義行</h1>
+    <div class="img">
+        <div><img src="~/img/Image/2_14嘉義行/FB_IMG_1613367388328.jpg"></div>
+        <div><img src="~/img/Image/2_14嘉義行/FB_IMG_1613367398025.jpg"></div>
+        <div><img src="~/img/Image/2_14嘉義行/FB_IMG_1613367406241.jpg"></div>
+        <div><img src="~/img/Image/2_14嘉義行/FB_IMG_1613367411908.jpg"></div>
+        <div><img src="~/img/Image/2_14嘉義行/IMG20210214112030.jpg"></div>
+        <div><img src="~/img/Image/2_14嘉義行/IMG20210214142458.jpg"></div>
+        <div><img src="~/img/Image/2_14嘉義行/IMG20210214161728.jpg"></div>
+        <div><img src="~/img/Image/2_14嘉義行/IMG20210214161746.jpg"></div>
+        <div><img src="~/img/Image/2_14嘉義行/IMG20210214162048.jpg"></div>
+        <div><img src="~/img/Image/2_14嘉義行/IMG20210214173703.jpg"></div>
+    </div>
+</body>
+</html>

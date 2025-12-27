@@ -1,0 +1,124 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.0</TargetFramework>
+    <AssemblyName>DotnetCore</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Platforms>AnyCPU;x64;x86</Platforms>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <Optimize>false</Optimize>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Remove="compilerconfig.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Areas\LineBot\Models\WerewolfKill.rar" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <_ContentIncludedByDefault Remove="compilerconfig.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.0.78" />
+    <PackageReference Include="Google.Apis.Core" Version="1.51.0" />
+    <PackageReference Include="HtmlAgilityPack" Version="1.11.23" />
+    <PackageReference Include="Imgur.API" Version="4.0.1" />
+    <PackageReference Include="LineBotSDK" Version="2.4.32" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="3.1.14" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="3.1.14" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="3.1.14">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Caching.Redis" Version="2.2.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="3.1.14" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="3.0.0" />
+    <PackageReference Include="mongocsharpdriver" Version="2.9.2" />
+    <PackageReference Include="MySql.EntityFrameworkCore" Version="3.1.12" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.1.3" />
+    <PackageReference Include="System.Drawing.Common" Version="4.7.0" />
+    <PackageReference Include="Telegram.Bot" Version="15.7.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Areas\Api\Data\" />
+    <Folder Include="Areas\Api\Models\" />
+    <Folder Include="Areas\Api\Views\" />
+    <Folder Include="Areas\Backend\Data\" />
+    <Folder Include="Areas\Backend\Models\" />
+    <Folder Include="Areas\Image\Controllers\" />
+    <Folder Include="Areas\Image\Data\" />
+    <Folder Include="Areas\Image\Models\" />
+    <Folder Include="Areas\LineBot\Data\" />
+    <Folder Include="Areas\SevenDeadlySins\LineBot\Data\" />
+    <Folder Include="Areas\SevenDeadlySins\LineBot\Models\" />
+    <Folder Include="Areas\SevenDeadlySins\LineBot\Views\" />
+    <Folder Include="Areas\TelegramBot\Data\" />
+    <Folder Include="Areas\WerewolfKill\Data\" />
+    <Folder Include="Areas\WerewolfKill\Models\" />
+    <Folder Include="Interface\" />
+    <Folder Include="wwwroot\img\Iportfolio\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="compilerconfig.json" />
+    <None Include="wwwroot\img\Image\2_14嘉義行\FB_IMG_1613367388328.jpg" />
+    <None Include="wwwroot\img\Image\2_14嘉義行\FB_IMG_1613367398025.jpg" />
+    <None Include="wwwroot\img\Image\2_14嘉義行\FB_IMG_1613367406241.jpg" />
+    <None Include="wwwroot\img\Image\2_14嘉義行\FB_IMG_1613367411908.jpg" />
+    <None Include="wwwroot\img\Image\2_14嘉義行\IMG20210214112030.jpg" />
+    <None Include="wwwroot\img\Image\2_14嘉義行\IMG20210214142458.jpg" />
+    <None Include="wwwroot\img\Image\2_14嘉義行\IMG20210214161728.jpg" />
+    <None Include="wwwroot\img\Image\2_14嘉義行\IMG20210214161746.jpg" />
+    <None Include="wwwroot\img\Image\2_14嘉義行\IMG20210214162048.jpg" />
+    <None Include="wwwroot\img\Image\2_14嘉義行\IMG20210214173703.jpg" />
+    <None Include="wwwroot\lib\Iportfolio\aos\aos.js" />
+    <None Include="wwwroot\lib\Iportfolio\bootstrap\css\bootstrap-grid.css.map" />
+    <None Include="wwwroot\lib\Iportfolio\bootstrap\css\bootstrap-grid.min.css.map" />
+    <None Include="wwwroot\lib\Iportfolio\bootstrap\css\bootstrap-reboot.css.map" />
+    <None Include="wwwroot\lib\Iportfolio\bootstrap\css\bootstrap-reboot.min.css.map" />
+    <None Include="wwwroot\lib\Iportfolio\bootstrap\css\bootstrap.css.map" />
+    <None Include="wwwroot\lib\Iportfolio\bootstrap\css\bootstrap.min.css.map" />
+    <None Include="wwwroot\lib\Iportfolio\bootstrap\js\bootstrap.bundle.js" />
+    <None Include="wwwroot\lib\Iportfolio\bootstrap\js\bootstrap.bundle.js.map" />
+    <None Include="wwwroot\lib\Iportfolio\bootstrap\js\bootstrap.bundle.min.js" />
+    <None Include="wwwroot\lib\Iportfolio\bootstrap\js\bootstrap.bundle.min.js.map" />
+    <None Include="wwwroot\lib\Iportfolio\bootstrap\js\bootstrap.js" />
+    <None Include="wwwroot\lib\Iportfolio\bootstrap\js\bootstrap.js.map" />
+    <None Include="wwwroot\lib\Iportfolio\bootstrap\js\bootstrap.min.js" />
+    <None Include="wwwroot\lib\Iportfolio\bootstrap\js\bootstrap.min.js.map" />
+    <None Include="wwwroot\lib\Iportfolio\boxicons\fonts\boxicons.svg" />
+    <None Include="wwwroot\lib\Iportfolio\boxicons\fonts\boxicons.woff2" />
+    <None Include="wwwroot\lib\Iportfolio\counterup\counterup.min.js" />
+    <None Include="wwwroot\lib\Iportfolio\icofont\fonts\icofont.woff2" />
+    <None Include="wwwroot\lib\Iportfolio\isotope-layout\isotope.pkgd.js" />
+    <None Include="wwwroot\lib\Iportfolio\isotope-layout\isotope.pkgd.min.js" />
+    <None Include="wwwroot\lib\Iportfolio\jquery.easing\jquery.easing.min.js" />
+    <None Include="wwwroot\lib\Iportfolio\jquery\jquery.min.js" />
+    <None Include="wwwroot\lib\Iportfolio\jquery\jquery.min.map" />
+    <None Include="wwwroot\lib\Iportfolio\owl.carousel\LICENSE" />
+    <None Include="wwwroot\lib\Iportfolio\owl.carousel\owl.carousel.js" />
+    <None Include="wwwroot\lib\Iportfolio\owl.carousel\owl.carousel.min.js" />
+    <None Include="wwwroot\lib\Iportfolio\owl.carousel\README.md" />
+    <None Include="wwwroot\lib\Iportfolio\php-email-form\validate.js" />
+    <None Include="wwwroot\lib\Iportfolio\typed.js\typed.js" />
+    <None Include="wwwroot\lib\Iportfolio\typed.js\typed.min.js" />
+    <None Include="wwwroot\lib\Iportfolio\typed.js\typed.min.js.map" />
+    <None Include="wwwroot\lib\Iportfolio\venobox\venobox.js" />
+    <None Include="wwwroot\lib\Iportfolio\venobox\venobox.min.js" />
+    <None Include="wwwroot\lib\Iportfolio\waypoints\jquery.waypoints.min.js" />
+  </ItemGroup>
+
+  <ProjectExtensions><VisualStudio><UserProperties /></VisualStudio></ProjectExtensions>
+
+</Project>

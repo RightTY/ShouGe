@@ -1,0 +1,72 @@
+﻿
+@{
+    ViewData["Title"] = "Side";
+}
+
+<h1>Side</h1>
+@section css{
+    <style>
+        #map {
+            height: 400px;
+            width: 100%;
+        }
+    </style>
+}
+<div id="app">
+    <h3>My Google Maps Demo</h3>
+    <div id="map"></div>
+</div>
+@section scripts{
+    <script async  src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC9fw06P8eJ0qLMLf-PTJv5Tmg4rW_zvVI">
+    </script>
+    <script>
+        var app = new Vue({
+            el: '#app',
+            data: function () {
+                return {
+                    map: null,
+                    uluru: { lat: 25.363, lng: 131.044 },//預設經緯度
+                    oiduluru:{ lat: 25.363, lng: 131.044 }//預設經緯度
+                }
+            },
+            mounted: function(){
+                this.init();
+            },
+            watch: {
+                uluru: function (value) {
+                    var self = this;
+                    if (self.oiduluru.lat!==value.lat||self.oiduluru.lng!==value.lng) {
+                        self.oiduluru = value
+                        this.init();
+                    }
+                }
+            },
+            methods: {
+                init: function () {
+                    var self = this;
+                    if (navigator.geolocation) {
+                        navigator.geolocation.getCurrentPosition(function (position) {
+                            self.uluru = {
+                                lat: position.coords.latitude,
+                                lng: position.coords.longitude
+                            };
+                        });
+                    } else {
+                        // Browser doesn't support Geolocation
+                        alert("未允許或遭遇錯誤！");
+                    }
+                    self.map = new google.maps.Map(document.getElementById('map'), {
+                        zoom: 4,
+                        center: self.uluru
+                    });
+                    var marker = new google.maps.Marker({
+                        position: self.uluru,
+                        map: self.map
+                    });
+                    self.map.setZoom(17);
+                    self.map.setCenter(self.uluru);
+                }
+            }
+        })
+    </script>
+}

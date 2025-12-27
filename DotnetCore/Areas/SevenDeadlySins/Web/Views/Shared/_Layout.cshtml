@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/SevenDeadlySins/Master.css" />
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script src="@Url.Content("~/lib/vue/vue.js")"></script>
+    @RenderSection("css", required: false)
+</head>
+<body>
+    <header>
+        <nav class="navbar text-dark navbar-expand-lg bg-white fixed-top">
+            <div class="container">
+                <a class="navbar-brand text-dark" asp-area="" asp-controller="Home" asp-action="Index">7大罪</a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="" aria-controls=""
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex flex-sm-row-reverse">
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <partial name="_LeftMenu.cshtml" />
+        <div>
+            <main role="main" class="pb-3">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+    <footer class="border-top  footer text-muted">
+        <div id="test" class="fixed-bottom bg-white">
+            <div class="container">
+                &copy; 2019 - DotnetCore - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </div>
+        </div>
+    </footer>
+    @RenderSection("scripts", required: false)
+</body>
+</html>
+

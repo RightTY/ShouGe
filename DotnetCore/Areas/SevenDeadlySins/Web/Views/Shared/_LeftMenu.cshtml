@@ -1,0 +1,59 @@
+﻿@section css{
+
+}
+<div id="con_leftmenu" class="container">
+    <div id="ul_leftmenu" class="nav">
+        <ul class="nav-item">
+            <li data-toggle="collapse" data-target="#ul_member" aria-expanded="false" aria-controls="ul_member">
+                騎士團
+                <ul id="ul_member" class="collapse navbar-collapse">
+                    <li class="" v-for="Guild in Guilds" :value="Guild.guildid">
+                        {{Guild.guildName}}
+                    </li>
+                </ul>
+            </li>
+            <li data-toggle="collapse" data-target="#ul_keyword" aria-expanded="false" aria-controls="ul_keyword">
+                關鍵字
+                <ul id="ul_keyword" class="collapse navbar-collapse">
+                    <li><a class="text-center" href="#">First</a></li>
+                    <li><a class="text-center" href="#">Second</a></li>
+                    <li><a class="text-center" href="#">Third</a></li>
+                    <li><a class="text-center" href="#">First</a></li>
+                    <li><a class="text-center" href="#">Second</a></li>
+                    <li><a class="text-center" href="#">Third</a></li>
+                    <li><a class="text-center" href="#">First</a></li>
+                    <li><a class="text-center" href="#">Second</a></li>
+                    <li><a class="text-center" href="#">Third</a></li>
+                    <li><a class="text-center" href="#">First</a></li>
+                    <li><a class="text-center" href="#">Second</a></li>
+                    <li><a class="text-center" href="#">Third</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+    <script>
+    var ul_leftmenu = new Vue({
+        el: '#ul_leftmenu',
+        data: function () {
+            return {
+                Guilds: []
+            }
+        },
+        methods: {
+            GetGuild: function () {
+                var self = this;
+                axios.post('@Url.Action("GetGuild", "Master", new { area = "SevenDeadlySins" })',{})
+                    .then(res => {
+                        self.Guilds = res.data.data
+                    })
+                    .catch(err => {
+                        console.log(err);
+                    })
+            }
+        },
+        mounted: function(){
+            this.GetGuild()
+        }
+    })
+    </script>
+</div>

@@ -1,0 +1,63 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div id="app">
+    <input type="file" accept="image/*" @@change="previewImage" multiple>
+    <template v-if="previews.length>0" v-for="(preview,index) in previews">
+        <img :src="preview" />
+        <p>file name: {{ images[index].name }}</p>
+        <p>size: {{ images[index].size/1024 }}KB</p>
+    </template>
+    <button @@click="ImageCovert">圖片轉換</button>
+</div>
+
+<script>
+    var vm = new Vue({
+        el: '#app',
+        data: function () {
+            return {
+                previews: [],
+                images: []
+            };
+        },
+        methods: {
+            previewImage: function (event) {
+                var self = this;
+                var input = event.target;
+                if (input.files.length > 0) {
+                    for (var i = 0; i < input.files.length; i++) {
+                        var reader = new FileReader();
+                        reader.onload = (e) => {
+                            self.previews.push(e.target.result);
+                        }
+                        self.images.push(input.files[i]);
+                        reader.readAsDataURL(input.files[i]);
+                    }
+                }
+            },
+            ImageCovert: function () {
+                var self = this;
+                var formData = new FormData();
+                for (var i = 0; i < self.images.length; i++) {
+                    formData.append("file", self.images[i]);
+                }
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("ImageCovert", "Image")",
+                    data: formData,
+                    dataType: "multipart/form-data",
+                    contentType: false,
+                    processData: false,
+                    type: "POST",
+                    success: function (response) {
+                    },
+                    error: function (error) {
+                    }
+                });
+            }
+        }
+    })
+</script>
